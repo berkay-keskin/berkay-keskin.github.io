@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegionHotelier — Premium Otel Fırsatları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #141518;
+  --bg2:      #1c1e22;
+  --bg3:      #23262c;
+  --azure:    #3a8fd1;
+  --azure-lt: #5aaae8;
+  --azure-dm: #1f4f78;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.13);
+  --text:     #f0f2f5;
+  --text2:    #9aa0ac;
+  --text3:    #5a6070;
+  --gold:     #c9a84c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--azure-dm);border-radius:3px}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;background:rgba(20,21,24,0.92);backdrop-filter:blur(18px)}
+.logo{font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:0.02em}
+.logo span{color:var(--azure)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;letter-spacing:0.03em;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--text)}
+.nav-btn{background:var(--azure);color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;padding:9px 20px;border-radius:4px;border:none;cursor:pointer;font-weight:500;letter-spacing:0.04em;transition:background .2s;white-space:nowrap}
+.nav-btn:hover{background:var(--azure-lt)}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-burger span{width:22px;height:2px;background:var(--text2);border-radius:2px}
+.mob-menu{display:none;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--border)}
+.mob-menu a{padding:14px 24px;font-size:14px;color:var(--text2);text-decoration:none;border-bottom:1px solid var(--border);cursor:pointer}
+.mob-menu.open{display:flex}
+
+/* HERO */
+.hero{position:relative;padding:90px 48px 72px;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 70% 40%,rgba(58,143,209,0.11) 0%,transparent 70%),radial-gradient(ellipse 35% 35% at 15% 75%,rgba(58,143,209,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1200px;margin:0 auto;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--azure);margin-bottom:20px;border:1px solid var(--azure-dm);padding:5px 14px;border-radius:2px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--azure);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'DM Serif Display',serif;font-size:50px;line-height:1.1;font-weight:400;letter-spacing:-0.01em;margin-bottom:18px}
+h1 em{color:var(--azure);font-style:italic}
+.hero-sub{font-size:15px;color:var(--text2);line-height:1.75;max-width:400px;margin-bottom:34px;font-weight:300}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--azure);color:#fff;font-size:13px;padding:12px 24px;border-radius:4px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.04em;transition:background .2s}
+.btn-primary:hover{background:var(--azure-lt)}
+.btn-ghost{background:transparent;color:var(--text2);font-size:13px;padding:12px 20px;border-radius:4px;border:1px solid var(--border2);cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.04em;transition:all .2s}
+.btn-ghost:hover{border-color:var(--azure);color:var(--text)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.stat{background:var(--bg2);padding:26px 16px;text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:30px;color:var(--azure);margin-bottom:5px}
+.stat-label{font-size:11px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase}
+
+/* SEARCH */
+.search-section{padding:36px 48px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.search-inner{max-width:1200px;margin:0 auto}
+.search-label{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.search-box{display:flex;border:1px solid var(--border2);border-radius:6px;overflow:hidden;background:var(--bg3)}
+.sf{flex:1;display:flex;flex-direction:column;padding:14px 20px;border-right:1px solid var(--border)}
+.sf:last-of-type{border-right:none}
+.sf-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.sf input{background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);width:100%}
+.sf input::placeholder{color:var(--text3)}
+.sf input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(0.4)}
+.search-btn{background:var(--azure);color:#fff;border:none;padding:0 28px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.06em;cursor:pointer;transition:background .2s;white-space:nowrap}
+.search-btn:hover{background:var(--azure-lt)}
+
+/* PROMOSYONLAR */
+.promos-section{padding:56px 48px;border-bottom:1px solid var(--border)}
+.promos-inner{max-width:1200px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px}
+.sec-title{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400}
+.promo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.promo-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:24px;cursor:pointer;transition:border-color .2s}
+.promo-card:hover{border-color:var(--azure-dm)}
+.promo-icon{width:40px;height:40px;border-radius:4px;background:rgba(58,143,209,0.12);border:1px solid var(--azure-dm);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px}
+.promo-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:6px}
+.promo-desc{font-size:12px;color:var(--text3);line-height:1.6}
+.promo-badge{display:inline-block;margin-top:12px;font-size:10px;padding:3px 10px;border-radius:2px;background:rgba(58,143,209,0.15);color:var(--azure-lt);border:1px solid var(--azure-dm);letter-spacing:0.06em}
+
+/* OTELLER / SLIDER */
+.region-section{padding:56px 0;border-bottom:1px solid var(--border)}
+.region-inner{max-width:1200px;margin:0 auto}
+.region-tabs{display:flex;padding:0 48px;margin-bottom:32px;border-bottom:1px solid var(--border);overflow-x:auto}
+.region-tabs::-webkit-scrollbar{height:0}
+.rtab{font-size:13px;padding:12px 20px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;background:transparent;border-left:none;border-right:none;border-top:none;font-family:'DM Sans',sans-serif;letter-spacing:0.03em}
+.rtab:hover{color:var(--text2)}
+.rtab.active{color:var(--azure);border-bottom-color:var(--azure)}
+.slider-head{display:flex;align-items:center;justify-content:space-between;padding:0 48px;margin-bottom:20px}
+.slider-subtitle{font-size:13px;color:var(--text3)}
+.slider-controls{display:flex;gap:8px}
+.sc-btn{width:34px;height:34px;border-radius:3px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'DM Sans',sans-serif}
+.sc-btn:hover{border-color:var(--azure);color:var(--azure)}
+.slider-wrap{overflow:hidden;padding:4px 48px 8px}
+.slider-track{display:flex;gap:18px;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.hcard{min-width:280px;flex-shrink:0;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--bg2);cursor:pointer;transition:border-color .25s,transform .25s}
+.hcard:hover{border-color:var(--azure-dm);transform:translateY(-3px)}
+.hcard-img{height:180px;background:var(--bg3);position:relative;display:flex;align-items:flex-end;padding:12px}
+.hcard-img::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,0.025) 39px,rgba(255,255,255,0.025) 40px),repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.025) 39px,rgba(255,255,255,0.025) 40px)}
+.hbadge{font-size:10px;padding:4px 10px;border-radius:2px;font-weight:500;letter-spacing:0.08em;position:relative;z-index:1}
+.b-promo{background:rgba(58,143,209,0.25);color:var(--azure-lt);border:1px solid var(--azure-dm)}
+.b-new{background:rgba(201,168,76,0.2);color:var(--gold);border:1px solid rgba(201,168,76,0.3)}
+.b-hot{background:rgba(200,60,60,0.2);color:#e88;border:1px solid rgba(200,60,60,0.3)}
+.hstars{position:absolute;top:12px;right:12px;font-size:11px;color:var(--gold);letter-spacing:1px}
+.hcard-body{padding:16px}
+.hregion{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.hname{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.hdesc{font-size:12px;color:var(--text3);line-height:1.55;margin-bottom:14px}
+.hfooter{display:flex;align-items:flex-end;justify-content:space-between}
+.hold{font-size:11px;color:var(--text3);text-decoration:line-through;margin-bottom:2px}
+.hprice{font-size:17px;font-family:'DM Serif Display',serif;color:var(--text)}
+.hpsub{font-size:10px;color:var(--text3);font-family:'DM Sans',sans-serif}
+.hcta{font-size:11px;padding:7px 14px;border-radius:3px;background:transparent;color:var(--azure);border:1px solid var(--azure-dm);cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.06em;transition:all .2s}
+.hcta:hover{background:var(--azure);color:#fff}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:16px;padding:0 48px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--border2);cursor:pointer;transition:all .25s}
+.dot.active{background:var(--azure);width:18px;border-radius:3px}
+
+/* KAMPANYALAR */
+.camp-section{padding:56px 48px}
+.camp-inner{max-width:1200px;margin:0 auto}
+.camp-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.ccard{border:1px solid var(--border);border-radius:6px;padding:30px;background:var(--bg2);display:flex;flex-direction:column;justify-content:space-between;min-height:200px;cursor:pointer;transition:border-color .2s}
+.ccard:hover{border-color:var(--azure-dm)}
+.ccard.feat{background:linear-gradient(135deg,var(--azure-dm) 0%,#0d2d4a 100%);border-color:var(--azure-dm)}
+.ccard.feat:hover{border-color:var(--azure)}
+.ctag{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.ccard.feat .ctag{color:rgba(90,170,232,0.55)}
+.ctitle{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;line-height:1.3;margin-bottom:8px}
+.csub{font-size:12px;color:var(--text3);line-height:1.6;margin-bottom:20px}
+.ccard.feat .csub{color:rgba(180,210,240,0.65)}
+.cbtn{background:transparent;border:1px solid var(--border2);color:var(--text2);font-size:12px;padding:8px 16px;border-radius:3px;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.06em;align-self:flex-start;transition:all .2s}
+.cbtn:hover{border-color:var(--azure);color:var(--azure)}
+.ccard.feat .cbtn{border-color:rgba(90,170,232,0.35);color:var(--azure-lt)}
+.ccard.feat .cbtn:hover{background:var(--azure);color:#fff;border-color:var(--azure)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:26px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--bg2);flex-wrap:wrap;gap:16px}
+.flogo{font-family:'DM Serif Display',serif;font-size:17px}
+.flogo span{color:var(--azure)}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.flinks a{font-size:12px;color:var(--text3);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--azure)}
+.fcopy{font-size:11px;color:var(--text3)}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:16px 20px}
+  .nav-links,.nav-btn{display:none}
+  .nav-burger{display:flex}
+  .hero{padding:52px 20px 44px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  h1{font-size:34px}
+  .search-section{padding:24px 20px}
+  .search-box{flex-direction:column}
+  .sf{border-right:none;border-bottom:1px solid var(--border)}
+  .sf:last-of-type{border-bottom:none}
+  .search-btn{padding:16px;width:100%}
+  .promos-section{padding:40px 20px}
+  .promo-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .region-section{padding:40px 0}
+  .region-tabs,.slider-head,.dots{padding-left:20px;padding-right:20px}
+  .slider-wrap{padding:4px 20px 8px}
+  .hcard{min-width:240px}
+  .camp-section{padding:40px 20px}
+  .camp-grid{grid-template-columns:1fr}
+  .ccard{min-height:auto}
+  footer{padding:20px;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:560px){
+  h1{font-size:28px}
+  .promo-grid{grid-template-columns:1fr}
+  .stat-num{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Legion<span>Hotelier</span></div>
+  <div class="nav-links">
+    <a href="#promosyonlar">Promosyonlar</a>
+    <a href="#oteller">Oteller</a>
+    <a href="#kampanyalar">Kampanyalar</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+  <button class="nav-btn">Rezervasyon Yap</button>
+  <div class="nav-burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#promosyonlar" onclick="toggleMenu()">Promosyonlar</a>
+  <a href="#oteller" onclick="toggleMenu()">Oteller</a>
+  <a href="#kampanyalar" onclick="toggleMenu()">Kampanyalar</a>
+  <a href="#iletisim" onclick="toggleMenu()">İletişim</a>
+  <a href="#" onclick="toggleMenu()" style="color:var(--azure)">Rezervasyon Yap</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="fade">
+      <div class="hero-tag">Özel Fırsatlar Aktif</div>
+      <h1>Hayalindeki tatil,<br><em>burada başlar.</em></h1>
+      <p class="hero-sub">Türkiye'nin en seçkin otelleri, özel promosyonlar ve sezon fırsatlarıyla tek premium platformda.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.getElementById('oteller').scrollIntoView({behavior:'smooth'})">Otelleri Keşfet</button>
+        <button class="btn-ghost" onclick="document.getElementById('kampanyalar').scrollIntoView({behavior:'smooth'})">Kampanyaları Gör</button>
+      </div>
+    </div>
+    <div class="hero-stats fade" style="transition-delay:.18s">
+      <div class="stat"><div class="stat-num">850+</div><div class="stat-label">Otel</div></div>
+      <div class="stat"><div class="stat-num">%40</div><div class="stat-label">Max İndirim</div></div>
+      <div class="stat"><div class="stat-num">48</div><div class="stat-label">Destinasyon</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="search-section">
+  <div class="search-inner">
+    <div class="search-label">Otel Ara</div>
+    <div class="search-box">
+      <div class="sf"><div class="sf-label">Bölge</div><input type="text" placeholder="Antalya, Bodrum, İstanbul..."></div>
+      <div class="sf"><div class="sf-label">Giriş Tarihi</div><input type="date"></div>
+      <div class="sf"><div class="sf-label">Çıkış Tarihi</div><input type="date"></div>
+      <div class="sf"><div class="sf-label">Kişi Sayısı</div><input type="text" placeholder="2 Yetişkin"></div>
+      <button class="search-btn">Ara →</button>
+    </div>
+  </div>
+</section>
+
+<section class="promos-section fade" id="promosyonlar">
+  <div class="promos-inner">
+    <div class="sec-head"><div class="sec-title">Promosyonlar</div></div>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <div class="promo-icon">🌙</div>
+        <div class="promo-title">Ücretsiz Geceleme</div>
+        <div class="promo-desc">Belirli gece sayısını tamamla, bir geceyi ücretsiz kazan. Seçili otellerde geçerlidir.</div>
+        <span class="promo-badge">3+1 / 5+1 / 7+1</span>
+      </div>
+      <div class="promo-card">
+        <div class="promo-icon">🏷️</div>
+        <div class="promo-title">Erken Rezervasyon İndirimi</div>
+        <div class="promo-desc">Tatil tarihinden en az 30–60 gün önce rezervasyon yap, %15 ila %35 arasında indirim kazan.</div>
+        <span class="promo-badge">%15 – %35 İndirim</span>
+      </div>
+      <div class="promo-card">
+        <div class="promo-icon">📦</div>
+        <div class="promo-title">Özel Paketler</div>
+        <div class="promo-desc">Konaklama + spa, konaklama + transfer veya tam pansiyon paketlerinde özel fiyatlar.</div>
+        <span class="promo-badge">Pakete Özel Fiyat</span>
+      </div>
+      <div class="promo-card">
+        <div class="promo-icon">⚡</div>
+        <div class="promo-title">Son Dakika Fırsatları</div>
+        <div class="promo-desc">14 güne kalan rezervasyonlarda kapasite dolmadan özel indirimli tarifelere eriş.</div>
+        <span class="promo-badge">Sınırlı Stok</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="region-section" id="oteller">
+  <div class="region-inner">
+    <div class="region-tabs">
+      <button class="rtab active" onclick="switchRegion(this,'antalya')">Antalya</button>
+      <button class="rtab" onclick="switchRegion(this,'bodrum')">Bodrum</button>
+      <button class="rtab" onclick="switchRegion(this,'istanbul')">İstanbul</button>
+      <button class="rtab" onclick="switchRegion(this,'ege')">Ege</button>
+      <button class="rtab" onclick="switchRegion(this,'kapadokya')">Kapadokya</button>
+      <button class="rtab" onclick="switchRegion(this,'fethiye')">Fethiye</button>
+      <button class="rtab" onclick="switchRegion(this,'alanya')">Alanya</button>
+    </div>
+    <div class="slider-head">
+      <div class="slider-subtitle" id="sliderSub">Antalya bölgesindeki öne çıkan oteller</div>
+      <div class="slider-controls">
+        <button class="sc-btn" onclick="slide(-1)">←</button>
+        <button class="sc-btn" onclick="slide(1)">→</button>
+      </div>
+    </div>
+    <div class="slider-wrap"><div class="slider-track" id="sliderTrack"></div></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="camp-section fade" id="kampanyalar">
+  <div class="camp-inner">
+    <div class="sec-head" style="margin-bottom:22px"><div class="sec-title">Kampanyalar</div></div>
+    <div class="camp-grid">
+      <div class="ccard feat">
+        <div>
+          <div class="ctag">Sezon Özel</div>
+          <div class="ctitle">Yaz 2025 Erken Rezervasyon Kampanyası</div>
+          <div class="csub">Haziran–Eylül tarihleri için şimdi rezervasyon yap, %35'e kadar tasarruf et. Kampanya 30 Nisan'da sona eriyor.</div>
+        </div>
+        <button class="cbtn">Fırsatı Yakala →</button>
+      </div>
+      <div class="ccard">
+        <div>
+          <div class="ctag">Hafta Sonu</div>
+          <div class="ctitle">3 Gece Al, 1 Gece Bedava</div>
+          <div class="csub">Seçili butik otellerde her hafta sonu geçerli özel kampanya.</div>
+        </div>
+        <button class="cbtn">Otelleri Gör</button>
+      </div>
+      <div class="ccard">
+        <div>
+          <div class="ctag">Özel Paket</div>
+          <div class="ctitle">Spa + Konaklama Paketi</div>
+          <div class="csub">Premium otellerde spa dahil paketlerde ek %10 indirim fırsatı.</div>
+        </div>
+        <button class="cbtn">Paketleri Gör</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="iletisim">
+  <div class="flogo">Legion<span>Hotelier</span></div>
+  <div class="flinks">
+    <a href="#">Hakkımızda</a>
+    <a href="#">Gizlilik Politikası</a>
+    <a href="#">İletişim</a>
+    <a href="#">SSS</a>
+  </div>
+  <div class="fcopy">© 2025 LegionHotelier. Tüm hakları saklıdır.</div>
+</footer>
+
+<script>
+const hotels = {
+  antalya:[
+    {name:'Azure Palace Resort',loc:'Antalya · Kemer',desc:'Sonsuzluk havuzu, özel plaj şeridi ve tüm gün oda servisi.',badge:'b-promo',badgeText:'%35 İndirim',stars:'★★★★★',old:'₺11.200',price:'₺7.280'},
+    {name:'Coral Sands Hotel',loc:'Antalya · Belek',desc:'Golf sahaları, aquapark ve ultra her şey dahil konsept.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★★',old:'₺9.800',price:'₺8.330'},
+    {name:'Selene Butik Otel',loc:'Antalya · Kaleiçi',desc:'Tarihi yarımadada butik konaklama, Akdeniz mutfağı.',badge:'b-new',badgeText:'Yeni',stars:'★★★★',old:'₺5.200',price:'₺5.200'},
+    {name:'Toros Panorama',loc:'Antalya · Konyaaltı',desc:'Dağ ve deniz manzaralı süitler, spa & wellness merkezi.',badge:'b-promo',badgeText:'%20 İndirim',stars:'★★★★',old:'₺6.800',price:'₺5.440'},
+  ],
+  bodrum:[
+    {name:'Rüzgar Butik',loc:'Bodrum · Yalıkavak',desc:'Ege manzaralı süitler, infinity pool, özel tekne turu.',badge:'b-new',badgeText:'Yeni',stars:'★★★★★',old:'₺16.500',price:'₺16.500'},
+    {name:'Masmavi Otel',loc:'Bodrum · Türkbükü',desc:'Turkuaz koyda özel iskele, beach club, organik kahvaltı.',badge:'b-promo',badgeText:'%25 İndirim',stars:'★★★★★',old:'₺14.000',price:'₺10.500'},
+    {name:'Milas Konağı',loc:'Bodrum · Gümüşlük',desc:'Balıkçı köyünde butik taş konak, sakin ve huzurlu.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★',old:'₺7.200',price:'₺6.120'},
+    {name:'Ege Horizon',loc:'Bodrum · Gündoğan',desc:'Panoramik deniz manzarası, kişiye özel spa deneyimi.',badge:'b-promo',badgeText:'%30 İndirim',stars:'★★★★★',old:'₺12.800',price:'₺8.960'},
+  ],
+  istanbul:[
+    {name:'Boğaz Suites',loc:'İstanbul · Beşiktaş',desc:'Boğaz manzaralı lüks süitler, restoran ve rooftop bar.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★★',old:'₺20.000',price:'₺17.000'},
+    {name:'Tarihi Yarımada Otel',loc:'İstanbul · Sultanahmet',desc:'Tarihi yarımadada 19. yy mimarisi, müze yakını konum.',badge:'b-new',badgeText:'Yeni',stars:'★★★★',old:'₺8.500',price:'₺8.500'},
+    {name:'Galata Tower Hotel',loc:'İstanbul · Beyoğlu',desc:'Galata Kulesi manzarası, design otel, sanat galerileri.',badge:'b-promo',badgeText:'%15 İndirim',stars:'★★★★',old:'₺9.200',price:'₺7.820'},
+    {name:'Karaköy Loft',loc:'İstanbul · Karaköy',desc:'Modern loft konsept, yürüme mesafesinde tüm cazibe.',badge:'b-promo',badgeText:'%20 İndirim',stars:'★★★★',old:'₺7.800',price:'₺6.240'},
+  ],
+  ege:[
+    {name:'Alaçatı Taş Konak',loc:'Çeşme · Alaçatı',desc:'Rüzgar sörfü cenneti, taş konak, Ege mutfağı.',badge:'b-promo',badgeText:'%20 İndirim',stars:'★★★★',old:'₺6.400',price:'₺5.120'},
+    {name:'Sığacık Bay Hotel',loc:'İzmir · Seferihisar',desc:'Sakin körfezde butik konaklama, yavaş şehir deneyimi.',badge:'b-new',badgeText:'Yeni',stars:'★★★★',old:'₺5.500',price:'₺5.500'},
+    {name:'Foça Sahil Suites',loc:'İzmir · Foça',desc:'Antik liman kenti, fok adası manzarası, huzurlu tatil.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★',old:'₺6.000',price:'₺5.100'},
+    {name:'Çeşme Riviera',loc:'Çeşme · Ilıca',desc:'Termal plajlar, aquapark ve aile dostu konsept.',badge:'b-promo',badgeText:'%25 İndirim',stars:'★★★★★',old:'₺9.600',price:'₺7.200'},
+  ],
+  kapadokya:[
+    {name:'Peri Konağı',loc:'Kapadokya · Göreme',desc:'Peri bacası oyulmuş oda, sabah balonu, şarap mahzeni.',badge:'b-new',badgeText:'Yeni',stars:'★★★★★',old:'₺14.000',price:'₺14.000'},
+    {name:'Ürgüp Kaya Suites',loc:'Kapadokya · Ürgüp',desc:'Kaya oyma süitler, vadiye bakan teras, gurme kahvaltı.',badge:'b-promo',badgeText:'%15 İndirim',stars:'★★★★',old:'₺9.800',price:'₺8.330'},
+    {name:'Avanos Butik',loc:'Kapadokya · Avanos',desc:'Kızılırmak kenarında butik, çömlek atölyesi, panorama.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★',old:'₺7.200',price:'₺6.120'},
+    {name:'Uçhisar Panorama',loc:'Kapadokya · Uçhisar',desc:'Kapadokyanın en yüksek noktasından vadi manzarası.',badge:'b-promo',badgeText:'%20 İndirim',stars:'★★★★★',old:'₺11.500',price:'₺9.200'},
+  ],
+  fethiye:[
+    {name:'Ölüdeniz Beach Club',loc:'Fethiye · Ölüdeniz',desc:'Mavi lagünde özel koy, yamaçlara gizlenmiş cennet.',badge:'b-promo',badgeText:'%30 İndirim',stars:'★★★★',old:'₺10.500',price:'₺7.350'},
+    {name:'Göcek Marina Suites',loc:'Fethiye · Göcek',desc:'Yelken tutkunlarına özel marina oteli, mavi yolculuk.',badge:'b-new',badgeText:'Yeni',stars:'★★★★★',old:'₺13.200',price:'₺13.200'},
+    {name:'Kayaköy Taş Ev',loc:'Fethiye · Kayaköy',desc:'Terk edilmiş köy atmosferi, doğa yürüyüşleri, huzur.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★',old:'₺6.800',price:'₺5.780'},
+    {name:'Calis Sahil Otel',loc:'Fethiye · Çalış',desc:'Uzun sahil şeridi, günbatımı manzarası, aile dostu.',badge:'b-promo',badgeText:'%20 İndirim',stars:'★★★★',old:'₺7.500',price:'₺6.000'},
+  ],
+  alanya:[
+    {name:'Kızılkule Resort',loc:'Alanya · Merkez',desc:'Tarihi kale manzarası, geniş plaj, eğlence olanakları.',badge:'b-promo',badgeText:'%25 İndirim',stars:'★★★★★',old:'₺9.200',price:'₺6.900'},
+    {name:'Kleopatra Suites',loc:'Alanya · Kleopatra',desc:'Ünlü Kleopatra plajında lüks konaklama, spa merkezi.',badge:'b-hot',badgeText:'Son Fırsat',stars:'★★★★★',old:'₺10.800',price:'₺9.180'},
+    {name:'Dim Çayı Butik',loc:'Alanya · Dim Çayı',desc:'Nehir kenarında doğa içinde huzurlu butik konaklama.',badge:'b-new',badgeText:'Yeni',stars:'★★★★',old:'₺5.800',price:'₺5.800'},
+    {name:'Tosmur Garden',loc:'Alanya · Tosmur',desc:'Yeşil bahçeli aile oteli, aquapark, animasyon.',badge:'b-promo',badgeText:'%20 İndirim',stars:'★★★★',old:'₺7.400',price:'₺5.920'},
+  ],
+};
+
+const regionLabels={antalya:'Antalya',bodrum:'Bodrum',istanbul:'İstanbul',ege:'Ege',kapadokya:'Kapadokya',fethiye:'Fethiye',alanya:'Alanya'};
+let currentRegion='antalya', currentSlide=0;
+
+function renderCards(region){
+  const track=document.getElementById('sliderTrack');
+  track.innerHTML='';
+  track.style.transform='translateX(0)';
+  currentSlide=0;
+  (hotels[region]||[]).forEach(h=>{
+    const div=document.createElement('div');
+    div.className='hcard';
+    div.innerHTML=`
+      <div class="hcard-img">
+        <span class="hbadge ${h.badge}">${h.badgeText}</span>
+        <div class="hstars">${h.stars}</div>
+      </div>
+      <div class="hcard-body">
+        <div class="hregion">${h.loc}</div>
+        <div class="hname">${h.name}</div>
+        <div class="hdesc">${h.desc}</div>
+        <div class="hfooter">
+          <div><div class="hold">${h.old}</div><div class="hprice">${h.price} <span class="hpsub">/ gece</span></div></div>
+          <button class="hcta">Detay</button>
+        </div>
+      </div>`;
+    track.appendChild(div);
+  });
+  buildDots(region);
+}
+
+function buildDots(region){
+  const count=(hotels[region]||[]).length;
+  const el=document.getElementById('dots');
+  el.innerHTML='';
+  const total=Math.max(1,count-2);
+  for(let i=0;i<total;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i===0?' active':'');
+    d.onclick=()=>goTo(i);
+    el.appendChild(d);
+  }
+}
+
+function updateDots(){document.querySelectorAll('.dot').forEach((d,i)=>{d.className='dot'+(i===currentSlide?' active':'')})}
+
+function cardW(){const c=document.querySelector('.hcard');return c?c.offsetWidth+18:298}
+
+function goTo(n){
+  const max=Math.max(0,(hotels[currentRegion]||[]).length-3);
+  currentSlide=Math.max(0,Math.min(n,max));
+  document.getElementById('sliderTrack').style.transform=`translateX(-${currentSlide*cardW()}px)`;
+  updateDots();
+}
+
+function slide(dir){goTo(currentSlide+dir)}
+
+function switchRegion(el,region){
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentRegion=region;
+  document.getElementById('sliderSub').textContent=regionLabels[region]+' bölgesindeki öne çıkan oteller';
+  renderCards(region);
+}
+
+function toggleMenu(){document.getElementById('mobMenu').classList.toggle('open')}
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(f=>obs.observe(f));
+
+window.addEventListener('load',()=>{
+  renderCards('antalya');
+  document.querySelectorAll('.fade').forEach(f=>{if(f.getBoundingClientRect().top<window.innerHeight)f.classList.add('in')});
+});
+</script>
+</body>
+</html>
