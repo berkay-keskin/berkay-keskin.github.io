@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legion — Otel Kayıt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141518;--bg2:#1c1e22;--bg3:#23262c;--bg4:#2a2d34;
+  --azure:#3a8fd1;--azure-lt:#5aaae8;--azure-dm:#1f4f78;
+  --gold:#c9a84c;--gold-lt:#e4c46a;--gold-dm:rgba(201,168,76,0.15);
+  --green:#1d9e75;--green-dm:rgba(29,158,117,0.12);
+  --red:#c84040;--red-dm:rgba(200,64,64,0.12);
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f0f2f5;--text2:#9aa0ac;--text3:#5a6070;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+input,select,textarea{font-family:'DM Sans',sans-serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--azure-dm);border-radius:3px}
+
+/* ── NAV ── */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 48px;border-bottom:1px solid var(--border);background:rgba(20,21,24,0.95);backdrop-filter:blur(20px)}
+.logo{font-family:'DM Serif Display',serif;font-size:21px;letter-spacing:0.02em;text-decoration:none;color:var(--text)}
+.logo span{color:var(--azure)}
+.nav-back{font-size:13px;color:var(--text3);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s}
+.nav-back:hover{color:var(--text2)}
+
+/* ── LAYOUT ── */
+.page{display:grid;grid-template-columns:320px 1fr;min-height:calc(100vh - 61px)}
+
+/* ── SOL PANEL ── */
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:40px 32px;display:flex;flex-direction:column;gap:0}
+.sidebar-title{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;margin-bottom:6px}
+.sidebar-sub{font-size:13px;color:var(--text3);line-height:1.6;margin-bottom:36px}
+.steps-list{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .2s;position:relative}
+.step-item:last-child{border-bottom:none}
+.step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;transition:all .3s;border:1px solid var(--border2);color:var(--text3);background:transparent}
+.step-item.active .step-circle{background:var(--azure);border-color:var(--azure);color:#fff}
+.step-item.done .step-circle{background:var(--green);border-color:var(--green);color:#fff}
+.step-item.done .step-circle::after{content:'✓';font-size:12px}
+.step-item.done .step-circle span{display:none}
+.step-info{flex:1}
+.step-name{font-size:13px;font-weight:500;color:var(--text3);transition:color .2s}
+.step-desc{font-size:11px;color:var(--text3);margin-top:2px;opacity:0.6}
+.step-item.active .step-name{color:var(--text)}
+.step-item.done .step-name{color:var(--text2)}
+.step-connector{width:1px;height:16px;background:var(--border);margin:0 0 0 13px}
+
+.sidebar-info{margin-top:auto;padding-top:32px;border-top:1px solid var(--border)}
+.info-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.info-icon{width:28px;height:28px;border-radius:4px;background:rgba(58,143,209,0.1);border:1px solid var(--azure-dm);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.info-text{font-size:12px;color:var(--text3);line-height:1.5}
+.info-text strong{color:var(--text2);font-weight:500;display:block;margin-bottom:2px}
+
+/* ── FORM ALANI ── */
+.form-area{padding:48px;overflow-y:auto;display:flex;flex-direction:column}
+.form-inner{max-width:640px;width:100%}
+.form-header{margin-bottom:36px}
+.form-step-tag{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--azure);margin-bottom:10px}
+.form-title{font-family:'DM Serif Display',serif;font-size:28px;font-weight:400;margin-bottom:6px}
+.form-sub{font-size:13px;color:var(--text3);line-height:1.6}
+
+/* ── FORM ELEMENTS ── */
+.field-row{display:grid;gap:16px;margin-bottom:20px}
+.field-row.cols-2{grid-template-columns:1fr 1fr}
+.field-row.cols-3{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--text2);letter-spacing:0.04em}
+.field label span{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:11px 14px;font-size:13px;color:var(--text);outline:none;transition:border-color .2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--azure)}
+.field input::placeholder,.field textarea::placeholder{color:var(--text3)}
+.field select option{background:var(--bg3);color:var(--text)}
+.field textarea{resize:vertical;min-height:90px;line-height:1.6}
+.field-hint{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* Yıldız seçici */
+.stars-select{display:flex;gap:8px}
+.star-opt{width:40px;height:40px;border-radius:4px;border:1px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text3);transition:all .2s;font-family:'DM Sans',sans-serif}
+.star-opt:hover{border-color:var(--gold);color:var(--gold)}
+.star-opt.active{background:var(--gold-dm);border-color:rgba(201,168,76,0.3);color:var(--gold-lt)}
+
+/* Oda kartları */
+.room-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.room-card{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:18px;position:relative}
+.room-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.room-card-title{font-size:13px;font-weight:500}
+.room-del{background:transparent;border:1px solid var(--border2);color:var(--text3);font-size:11px;padding:4px 10px;border-radius:3px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.room-del:hover{border-color:var(--red);color:var(--red)}
+.add-room-btn{display:flex;align-items:center;gap:8px;background:transparent;border:1px dashed var(--border2);color:var(--text3);font-size:13px;padding:12px 18px;border-radius:4px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;width:100%}
+.add-room-btn:hover{border-color:var(--azure);color:var(--azure)}
+
+/* Dosya yükleme */
+.upload-area{border:1px dashed var(--border2);border-radius:6px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg3)}
+.upload-area:hover{border-color:var(--azure);background:rgba(58,143,209,0.04)}
+.upload-icon{font-size:28px;margin-bottom:10px}
+.upload-title{font-size:13px;font-weight:500;margin-bottom:4px}
+.upload-sub{font-size:11px;color:var(--text3)}
+.upload-file{display:none}
+.uploaded-files{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.uploaded-file{display:flex;align-items:center;gap:10px;background:var(--bg4);border:1px solid var(--border);border-radius:4px;padding:10px 14px}
+.uf-icon{font-size:14px}
+.uf-name{font-size:12px;color:var(--text2);flex:1}
+.uf-del{background:transparent;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:0;transition:color .2s}
+.uf-del:hover{color:var(--red)}
+
+/* Onay kutusu */
+.checkbox-group{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.checkbox-item{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.checkbox-item input[type="checkbox"]{width:16px;height:16px;margin-top:2px;accent-color:var(--azure);cursor:pointer;flex-shrink:0}
+.checkbox-label{font-size:12px;color:var(--text2);line-height:1.55}
+.checkbox-label a{color:var(--azure);text-decoration:none}
+
+/* Progress bar */
+.progress-bar{height:2px;background:var(--border);border-radius:1px;margin-bottom:32px;overflow:hidden}
+.progress-fill{height:100%;background:var(--azure);border-radius:1px;transition:width .4s ease}
+
+/* Butonlar */
+.form-actions{display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--border)}
+.btn-back{background:transparent;border:1px solid var(--border2);color:var(--text2);font-size:13px;padding:11px 22px;border-radius:4px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.btn-back:hover{border-color:var(--text3);color:var(--text)}
+.btn-next{background:var(--azure);color:#fff;font-size:13px;padding:11px 28px;border-radius:4px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.04em;transition:background .2s;display:flex;align-items:center;gap:8px}
+.btn-next:hover{background:var(--azure-lt)}
+.btn-submit{background:var(--green);color:#fff;font-size:13px;padding:11px 28px;border-radius:4px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.04em;transition:background .2s}
+.btn-submit:hover{background:#25b585}
+
+/* ── BAŞARILI EKRANI ── */
+.success-screen{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 48px;flex:1}
+.success-screen.show{display:flex}
+.success-icon{width:72px;height:72px;border-radius:50%;background:var(--green-dm);border:1px solid rgba(29,158,117,0.25);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:24px}
+.success-title{font-family:'DM Serif Display',serif;font-size:32px;margin-bottom:12px}
+.success-sub{font-size:14px;color:var(--text2);line-height:1.7;max-width:440px;margin-bottom:32px}
+.success-detail{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:20px 28px;margin-bottom:32px;text-align:left;width:100%;max-width:420px}
+.sd-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.sd-row:last-child{border-bottom:none}
+.sd-label{color:var(--text3)}
+.sd-val{font-weight:500;color:var(--text)}
+.success-note{font-size:12px;color:var(--text3);line-height:1.6;max-width:380px}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  .page{grid-template-columns:1fr;min-height:auto}
+  .sidebar{display:none}
+  .form-area{padding:24px 20px}
+  .field-row.cols-2,.field-row.cols-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Legion<span>.</span></a>
+  <a class="nav-back" href="index.html">← Ana Sayfaya Dön</a>
+</nav>
+
+<div class="page" id="mainPage">
+
+  <!-- SOL PANEL -->
+  <div class="sidebar">
+    <div class="sidebar-title">Otel Kaydı</div>
+    <div class="sidebar-sub">İlk ay ücretsiz. 15 dakikada tamamla, 24 saat içinde onay al.</div>
+
+    <div class="steps-list">
+      <div class="step-item active" id="nav-step-1">
+        <div class="step-circle"><span>1</span></div>
+        <div class="step-info">
+          <div class="step-name">Otel Bilgileri</div>
+          <div class="step-desc">Temel bilgiler ve iletişim</div>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="nav-step-2">
+        <div class="step-circle"><span>2</span></div>
+        <div class="step-info">
+          <div class="step-name">Oda Tipleri</div>
+          <div class="step-desc">Oda tanımları ve kapasiteler</div>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="nav-step-3">
+        <div class="step-circle"><span>3</span></div>
+        <div class="step-info">
+          <div class="step-name">Belgeler</div>
+          <div class="step-desc">İşletme belgesi ve yetkili</div>
+        </div>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="nav-step-4">
+        <div class="step-circle"><span>4</span></div>
+        <div class="step-info">
+          <div class="step-name">Onay & Sözleşme</div>
+          <div class="step-desc">Son adım</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-info">
+      <div class="info-item">
+        <div class="info-icon">🔒</div>
+        <div class="info-text"><strong>Güvenli Kayıt</strong>Tüm bilgiler şifreli iletilir, üçüncü taraflarla paylaşılmaz.</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⏱️</div>
+        <div class="info-text"><strong>24 Saat Onay</strong>Başvurun incelenir, 24 saat içinde e-posta ile bilgilendirilirsin.</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">💳</div>
+        <div class="info-text"><strong>İlk Ay Ücretsiz</strong>Onay sonrası 30 gün ücretsiz kullan, beğenirsen devam et.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM ALANI -->
+  <div class="form-area">
+    <div class="form-inner">
+
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
+
+      <!-- ADIM 1: OTEL BİLGİLERİ -->
+      <div id="step-1">
+        <div class="form-header">
+          <div class="form-step-tag">Adım 1 / 4</div>
+          <div class="form-title">Otel Bilgileri</div>
+          <div class="form-sub">Otelinizin genel bilgilerini ve iletişim detaylarını girin.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Otel Adı <span>*</span></label>
+            <input type="text" placeholder="örn. Azure Palace Resort" id="otelAdi">
+          </div>
+        </div>
+
+        <div class="field-row cols-2">
+          <div class="field">
+            <label>Şehir <span>*</span></label>
+            <select id="sehir">
+              <option value="">Şehir seçin</option>
+              <option>Antalya</option><option>İstanbul</option><option>İzmir</option>
+              <option>Bodrum</option><option>Muğla</option><option>Fethiye</option>
+              <option>Alanya</option><option>Kapadokya</option><option>Çeşme</option>
+              <option>Marmaris</option><option>Diğer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>İlçe / Bölge <span>*</span></label>
+            <input type="text" placeholder="örn. Kemer, Kaleiçi">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Açık Adres <span>*</span></label>
+            <input type="text" placeholder="Mahalle, cadde, sokak, bina no">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Otel Yıldızı <span>*</span></label>
+            <div class="stars-select" id="starsSelect">
+              <button class="star-opt" onclick="setStar(1)"><span>1★</span></button>
+              <button class="star-opt" onclick="setStar(2)"><span>2★</span></button>
+              <button class="star-opt" onclick="setStar(3)"><span>3★</span></button>
+              <button class="star-opt" onclick="setStar(4)"><span>4★</span></button>
+              <button class="star-opt" onclick="setStar(5)"><span>5★</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row cols-2">
+          <div class="field">
+            <label>Telefon <span>*</span></label>
+            <input type="tel" placeholder="+90 (___) ___ __ __">
+          </div>
+          <div class="field">
+            <label>WhatsApp Hattı</label>
+            <input type="tel" placeholder="+90 (___) ___ __ __">
+            <div class="field-hint">Misafirlerin rezervasyon için kullanacağı hat</div>
+          </div>
+        </div>
+
+        <div class="field-row cols-2">
+          <div class="field">
+            <label>E-posta <span>*</span></label>
+            <input type="email" placeholder="info@oteliniz.com">
+          </div>
+          <div class="field">
+            <label>Web Sitesi</label>
+            <input type="url" placeholder="https://oteliniz.com">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Otel Hakkında Kısa Açıklama</label>
+            <textarea placeholder="Otelinizi misafirlere tanıtan 2-3 cümle..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <div></div>
+          <button class="btn-next" onclick="goStep(2)">Devam Et <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- ADIM 2: ODA TİPLERİ -->
+      <div id="step-2" style="display:none">
+        <div class="form-header">
+          <div class="form-step-tag">Adım 2 / 4</div>
+          <div class="form-title">Oda Tipleri</div>
+          <div class="form-sub">Pazarlığa açmayı planladığınız oda tiplerini tanımlayın. Sonradan ekleyip çıkarabilirsiniz.</div>
+        </div>
+
+        <div class="room-cards" id="roomCards">
+          <div class="room-card">
+            <div class="room-card-head">
+              <div class="room-card-title">Oda Tipi 1</div>
+              <button class="room-del" onclick="removeRoom(this)">Kaldır</button>
+            </div>
+            <div class="field-row cols-2">
+              <div class="field">
+                <label>Oda Tipi <span>*</span></label>
+                <select>
+                  <option>Standart Oda</option>
+                  <option>Deniz Manzaralı Oda</option>
+                  <option>Deluxe Oda</option>
+                  <option>Suite</option>
+                  <option>Junior Suite</option>
+                  <option>Aile Odası</option>
+                  <option>Bungalov</option>
+                  <option>Villa</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Toplam Oda Sayısı <span>*</span></label>
+                <input type="number" min="1" placeholder="örn. 12">
+              </div>
+            </div>
+            <div class="field-row cols-3">
+              <div class="field">
+                <label>Kapasite (kişi)</label>
+                <input type="number" min="1" max="10" placeholder="2">
+              </div>
+              <div class="field">
+                <label>Liste Fiyatı (₺)</label>
+                <input type="number" placeholder="örn. 8500">
+              </div>
+              <div class="field">
+                <label>Yatak Tipi</label>
+                <select>
+                  <option>Çift Kişilik</option>
+                  <option>İki Ayrı Yatak</option>
+                  <option>King Size</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="add-room-btn" onclick="addRoom()">+ Yeni Oda Tipi Ekle</button>
+
+        <div class="field-row" style="margin-top:20px">
+          <div class="field">
+            <label>Toplam Oda Kapasitesi</label>
+            <input type="number" placeholder="Oteldeki toplam oda sayısı" id="toplamOda">
+            <div class="field-hint">Tüm tiplerin toplamı</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-back" onclick="goStep(1)">← Geri</button>
+          <button class="btn-next" onclick="goStep(3)">Devam Et <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- ADIM 3: BELGELER -->
+      <div id="step-3" style="display:none">
+        <div class="form-header">
+          <div class="form-step-tag">Adım 3 / 4</div>
+          <div class="form-title">Belgeler & Yetkili Kişi</div>
+          <div class="form-sub">Otelin yasal belgelerini ve kayıt yapan yetkili kişinin bilgilerini yükleyin.</div>
+        </div>
+
+        <div class="field-row cols-2">
+          <div class="field">
+            <label>Yetkili Ad Soyad <span>*</span></label>
+            <input type="text" placeholder="Ad Soyad">
+          </div>
+          <div class="field">
+            <label>Unvan <span>*</span></label>
+            <select>
+              <option>Genel Müdür</option>
+              <option>Otel Sahibi</option>
+              <option>Müdür Yardımcısı</option>
+              <option>Satış Müdürü</option>
+              <option>Diğer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row cols-2">
+          <div class="field">
+            <label>Yetkili Telefon <span>*</span></label>
+            <input type="tel" placeholder="+90 (___) ___ __ __">
+          </div>
+          <div class="field">
+            <label>Yetkili E-posta <span>*</span></label>
+            <input type="email" placeholder="yetkili@otel.com">
+          </div>
+        </div>
+
+        <div class="field-row cols-2">
+          <div class="field">
+            <label>Vergi Numarası <span>*</span></label>
+            <input type="text" placeholder="1234567890">
+          </div>
+          <div class="field">
+            <label>Vergi Dairesi <span>*</span></label>
+            <input type="text" placeholder="örn. Antalya Vergi Dairesi">
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px">
+          <label style="font-size:12px;color:var(--text2);letter-spacing:0.04em;display:block;margin-bottom:8px">İşletme Belgesi <span style="color:var(--red)">*</span></label>
+          <div class="upload-area" onclick="document.getElementById('belge1').click()">
+            <div class="upload-icon">📄</div>
+            <div class="upload-title">İşletme Ruhsatı veya Turizm İşletme Belgesi</div>
+            <div class="upload-sub">PDF, JPG veya PNG · Maks. 10MB</div>
+            <input type="file" id="belge1" class="upload-file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleUpload(this,'uploads1')">
+          </div>
+          <div class="uploaded-files" id="uploads1"></div>
+        </div>
+
+        <div style="margin-bottom:20px">
+          <label style="font-size:12px;color:var(--text2);letter-spacing:0.04em;display:block;margin-bottom:8px">Vergi Levhası <span style="color:var(--red)">*</span></label>
+          <div class="upload-area" onclick="document.getElementById('belge2').click()">
+            <div class="upload-icon">📋</div>
+            <div class="upload-title">Güncel Vergi Levhası</div>
+            <div class="upload-sub">PDF, JPG veya PNG · Maks. 5MB</div>
+            <input type="file" id="belge2" class="upload-file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleUpload(this,'uploads2')">
+          </div>
+          <div class="uploaded-files" id="uploads2"></div>
+        </div>
+
+        <div style="margin-bottom:20px">
+          <label style="font-size:12px;color:var(--text2);letter-spacing:0.04em;display:block;margin-bottom:8px">Otel Fotoğrafları</label>
+          <div class="upload-area" onclick="document.getElementById('belge3').click()">
+            <div class="upload-icon">🖼️</div>
+            <div class="upload-title">Lobi, oda ve genel alan fotoğrafları</div>
+            <div class="upload-sub">JPG veya PNG · Maks. 5 dosya · Her biri 10MB</div>
+            <input type="file" id="belge3" class="upload-file" accept=".jpg,.jpeg,.png" multiple onchange="handleUpload(this,'uploads3')">
+          </div>
+          <div class="uploaded-files" id="uploads3"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-back" onclick="goStep(2)">← Geri</button>
+          <button class="btn-next" onclick="goStep(4)">Devam Et <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- ADIM 4: ONAY -->
+      <div id="step-4" style="display:none">
+        <div class="form-header">
+          <div class="form-step-tag">Adım 4 / 4</div>
+          <div class="form-title">Onay & Sözleşme</div>
+          <div class="form-sub">Başvuruyu tamamlamadan önce aşağıdakileri okuyun ve onaylayın.</div>
+        </div>
+
+        <!-- Özet -->
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:20px;margin-bottom:24px">
+          <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:14px">Başvuru Özeti</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+              <span style="color:var(--text3)">Otel Adı</span>
+              <span id="summary-name" style="font-weight:500">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+              <span style="color:var(--text3)">Konum</span>
+              <span id="summary-loc" style="font-weight:500">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px">
+              <span style="color:var(--text3)">Plan</span>
+              <span style="font-weight:500;color:var(--green)">İlk Ay Ücretsiz</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="chk1">
+            <span class="checkbox-label"><a href="#">Legion Kullanım Sözleşmesi</a>'ni okudum ve kabul ediyorum. Platform, ödemeye aracılık etmez; rezervasyon otelin kendi sistemi üzerinden gerçekleşir.</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chk2">
+            <span class="checkbox-label"><a href="#">Gizlilik Politikası</a>'nı okudum. Misafir verilerinin işlenmesi konusundaki sorumluluğu anladım.</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chk3">
+            <span class="checkbox-label">Taban fiyatın misafirlere gösterilmeyeceğini, teklif kabulünde platformun unique kod üreteceğini ve rezervasyonun WhatsApp veya telefon üzerinden otelde tamamlanacağını anladım.</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chk4">
+            <span class="checkbox-label">Onaylanan teklifler için 24 saat yanıt süresine uymayı ve misafir kodunu sisteme girerek değerlendirme yapmayı kabul ediyorum.</span>
+          </label>
+        </div>
+
+        <div style="background:rgba(29,158,117,0.06);border:1px solid rgba(29,158,117,0.15);border-radius:6px;padding:16px;margin-bottom:8px">
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">
+            💡 <strong style="color:var(--text)">Onay Süreci:</strong> Başvurunuz incelendikten sonra 24 saat içinde kayıtlı e-posta adresinize bildirim gönderilir. Onay sonrasında otel panelinize erişim açılır ve takvim ayarlarınızı yapabilirsiniz.
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-back" onclick="goStep(3)">← Geri</button>
+          <button class="btn-submit" onclick="submitForm()">Başvuruyu Gönder ✓</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BAŞARILI EKRANI -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✓</div>
+  <div class="success-title">Başvurunuz Alındı!</div>
+  <div class="success-sub">Belgeleriniz incelemeye alındı. 24 saat içinde kayıtlı e-posta adresinize onay bildirimi gönderilecektir.</div>
+  <div class="success-detail">
+    <div class="sd-row"><span class="sd-label">Başvuru No</span><span class="sd-val" id="appNo">LGN-2025-0847</span></div>
+    <div class="sd-row"><span class="sd-label">Otel</span><span class="sd-val" id="appHotel">—</span></div>
+    <div class="sd-row"><span class="sd-label">Durum</span><span class="sd-val" style="color:var(--gold)">İncelemede</span></div>
+    <div class="sd-row"><span class="sd-label">Tahmini Onay</span><span class="sd-val">24 saat içinde</span></div>
+  </div>
+  <div class="success-note">Onay sonrasında otel panelinize erişim açılacak ve takvim ayarlarınızı yapabileceksiniz. Sorularınız için <a href="mailto:destek@legionhotelier.com" style="color:var(--azure)">destek@legionhotelier.com</a> adresine yazabilirsiniz.</div>
+</div>
+
+<script>
+let currentStep = 1;
+let selectedStar = 0;
+let roomCount = 1;
+
+const progress = [25, 50, 75, 100];
+
+function goStep(n) {
+  document.getElementById('step-' + currentStep).style.display = 'none';
+  const navCurrent = document.getElementById('nav-step-' + currentStep);
+  navCurrent.classList.remove('active');
+  navCurrent.classList.add('done');
+  const circle = navCurrent.querySelector('.step-circle');
+  circle.innerHTML = '';
+
+  if (n > currentStep) {
+    // ileri
+  } else {
+    // geri — done'ı kaldır
+    for(let i = n; i <= 4; i++) {
+      const ni = document.getElementById('nav-step-' + i);
+      if(ni) { ni.classList.remove('done'); if(i===n) ni.classList.add('active'); }
+    }
+  }
+
+  currentStep = n;
+  document.getElementById('step-' + n).style.display = 'block';
+  document.getElementById('nav-step-' + n).classList.add('active');
+  document.getElementById('nav-step-' + n).classList.remove('done');
+  document.getElementById('progressFill').style.width = progress[n-1] + '%';
+
+  if(n === 4) updateSummary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateSummary() {
+  const name = document.getElementById('otelAdi').value || '—';
+  const sehir = document.getElementById('sehir').value || '—';
+  document.getElementById('summary-name').textContent = name;
+  document.getElementById('summary-loc').textContent = sehir;
+}
+
+function setStar(n) {
+  selectedStar = n;
+  document.querySelectorAll('.star-opt').forEach((btn, i) => {
+    btn.classList.toggle('active', i < n);
+  });
+}
+
+function addRoom() {
+  roomCount++;
+  const cards = document.getElementById('roomCards');
+  const div = document.createElement('div');
+  div.className = 'room-card';
+  div.innerHTML = `
+    <div class="room-card-head">
+      <div class="room-card-title">Oda Tipi ${roomCount}</div>
+      <button class="room-del" onclick="removeRoom(this)">Kaldır</button>
+    </div>
+    <div class="field-row cols-2">
+      <div class="field"><label>Oda Tipi <span>*</span></label>
+        <select><option>Standart Oda</option><option>Deniz Manzaralı Oda</option><option>Deluxe Oda</option><option>Suite</option><option>Junior Suite</option><option>Aile Odası</option><option>Bungalov</option><option>Villa</option></select>
+      </div>
+      <div class="field"><label>Toplam Oda Sayısı <span>*</span></label><input type="number" min="1" placeholder="örn. 8"></div>
+    </div>
+    <div class="field-row cols-3">
+      <div class="field"><label>Kapasite (kişi)</label><input type="number" min="1" max="10" placeholder="2"></div>
+      <div class="field"><label>Liste Fiyatı (₺)</label><input type="number" placeholder="örn. 6500"></div>
+      <div class="field"><label>Yatak Tipi</label><select><option>Çift Kişilik</option><option>İki Ayrı Yatak</option><option>King Size</option></select></div>
+    </div>`;
+  cards.appendChild(div);
+}
+
+function removeRoom(btn) {
+  const card = btn.closest('.room-card');
+  const cards = document.getElementById('roomCards');
+  if(cards.children.length > 1) card.remove();
+}
+
+function handleUpload(input, containerId) {
+  const container = document.getElementById(containerId);
+  Array.from(input.files).forEach(file => {
+    const div = document.createElement('div');
+    div.className = 'uploaded-file';
+    div.innerHTML = `<span class="uf-icon">📎</span><span class="uf-name">${file.name}</span><button class="uf-del" onclick="this.parentElement.remove()">✕</button>`;
+    container.appendChild(div);
+  });
+  input.value = '';
+}
+
+function submitForm() {
+  const checks = ['chk1','chk2','chk3','chk4'];
+  const allChecked = checks.every(id => document.getElementById(id).checked);
+  if(!allChecked) {
+    alert('Lütfen tüm onay kutularını işaretleyin.');
+    return;
+  }
+  const name = document.getElementById('otelAdi').value || 'Oteliniz';
+  document.getElementById('mainPage').style.display = 'none';
+  const s = document.getElementById('successScreen');
+  s.classList.add('show');
+  document.getElementById('appHotel').textContent = name;
+  document.getElementById('appNo').textContent = 'LGN-2025-' + Math.floor(1000 + Math.random() * 9000);
+}
+</script>
+</body>
+</html>
